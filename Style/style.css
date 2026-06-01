@@ -1,0 +1,40 @@
+body{
+    background-color: white;
+}
+table{
+    width: 90%;
+}
+td{
+    text-align: center;
+}
+/* style text Logo */
+.Logo{
+    background-color: rgb(18, 156, 207);
+    color: white;
+}
+img{
+    width: 100px;
+    height: 100px;
+}
+p{
+    text-align: justify;
+    padding: 5px;
+}
+button{
+    color: black;
+    background-color: aliceblue;
+}
+h2{
+    color: rgb(28, 25, 25);
+}
+h3{
+    color: rgb(224, 33, 33);
+}
+/* style text .Lenovo */
+.Lenovo{
+     background-color: rgb(198, 112, 112);
+}
+/* style text .Lenovo2 */
+.Lenovo2{
+    background-color: rgb(238, 161, 161);
+}

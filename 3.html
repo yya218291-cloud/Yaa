@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Facebook Sign Up</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f0f2f5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.logo{
+color:#1877f2;
+font-size:40px;
+text-align:center;
+margin-bottom:20px;
+}
+
+.box{
+background:white;
+padding:20px;
+width:350px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:5px;
+}
+
+.small{
+text-align:center;
+color:gray;
+margin-bottom:15px;
+}
+
+.name{
+display:flex;
+gap:10px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.birthday{
+display:flex;
+gap:10px;
+}
+
+.gender{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+}
+
+button{
+width:100%;
+background:#42b72a;
+color:white;
+padding:10px;
+border:none;
+border-radius:6px;
+font-size:16px;
+margin-top:15px;
+cursor:pointer;
+}
+
+button:hover{
+background:#36a420;
+}
+
+.info{
+font-size:12px;
+color:gray;
+margin-top:10px;
+}
+
+.login{
+text-align:center;
+color:#1877f2;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div>
+
+<div class="logo">facebook</div>
+
+<div class="box">
+
+<h2>Create a new account</h2>
+<p class="small">It's quick and easy.</p>
+
+<div class="name">
+<input type="text" placeholder="First name">
+<input type="text" placeholder="Last name">
+</div>
+
+<label>Birthday</label>
+
+<div class="birthday">
+<select>
+<option>Oct</option>
+<option>Jan</option>
+<option>Feb</option>
+</select>
+
+<select>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+
+<select>
+<option>2024</option>
+<option>2023</option>
+<option>2022</option>
+</select>
+</div>
+
+<label>Gender</label>
+
+<div class="gender">
+<label><input type="radio" name="g"> Female</label>
+<label><input type="radio" name="g"> Male</label>
+<label><input type="radio" name="g"> Custom</label>
+</div>
+
+<input type="text" placeholder="Mobile number or email">
+<input type="password" placeholder="New password">
+
+<p class="info">
+People who use our service may have uploaded your contact information to Facebook.
+</p>
+
+<button>Sign Up</button>
+
+<p class="login">Already have an account?</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+.container {
+    background-color: rgb(204, 226, 226);
+    margin-top: 10px;
+    align-items: center;
+    height: 90px;
+    box-shadow: black 1px 1px 5px;
+    width: 91.5%;
+    margin-left: 80px;
+
+
+}
+.boy3 img{
+    width: 1300px;
+    height: 400px;
+    margin: 50px;
+    
+}
+.boy{
+    margin: 40px;
+}
+ul {
+    list-style-type: none;
+    display: flex;
+    padding: 10px;
+    margin: 10px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+li {
+    padding: 10px;
+    margin: 10px;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+a:hover {
+    background-color: rgb(12, 40, 221);
+    width: 100%;
+    border-radius: 5px;
+    padding: 10px;
+
+}
+
+.col-lg-3 {
+    display: flex;
+    align-items: center;
+}
+
+img {
+    width: 80px;
+    height: 90px;
+    border-radius: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: brown;
+}
+
+/* header */
+.header {
+    display: flex;
+    border: none;
+    background-color: black;
+    /* ដាក់គម្លាតពីគ្នា */
+    justify-content: space-between;
+}
+
+.header .card {
+    /* ដោះប្រអប់ចេញ */
+    border: none;
+    background-color: black;
+    color: white;
+}
+
+.header .card h3 {
+    padding: 10px;
+    font-size: 15px;
+}
+
+.header .card h3 i {
+    /* សម្រាប់រំកិលអក្សរចេញខាងក្នុង */
+    padding: 5px;
+}
+
+.banner img {
+    width: 1320px;
+    height: 300px;
+    margin-top: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 80px;
+    box-shadow: 0px 0px 5px;
+
+}
+.carousel-item active{
+    margin: 100px;
+}
+
+
+
+/* ២. បង្កើត Div Background ដែលមានចលនា */
+.animated-bg {
+    position: fixed;
+    /* ឱ្យវានៅមួយកន្លែង ទោះ scroll ក៏ដោយ */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* ដាក់ឱ្យវានៅខាងក្រោម Content ទាំងអស់ */
+
+    /* កំណត់ពណ៌ Gradient (អ្នកអាចដូរកូដពណ៌នៅទីនេះបាន) */
+    background: linear-gradient(-45deg, #29a284, #b9cbcb, #c3dfe8, #292732);
+    /* background:rgba(255,255,255,0.06); */
+
+    /* កំណត់ទំហំ background ឱ្យធំជាងអេក្រង់ ដើម្បីឱ្យវាអាចរំកិលបាន */
+    background-size: 400% 400%;
+
+    /* ហៅប្រើ Animation ឈ្មោះ 'gradientAnimation' រយៈពេល 15វិនាទី ដើររហូត (infinite) */
+    animation: gradientAnimation 15s ease infinite;
+    
+}
+
+/* ៣. បង្កើតចលនា (Keyframes) */
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.product-card img {
+    width: 150px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: red;
+    font-weight: bold;
+}
+
+.stars {
+    color: gold;
+}
+
+.heart {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+}
+
+.category-card {
+    background: #fff;
+    border-radius: 15px;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card img {
+    width: 80px;
+}
+
+/* PRODUCT */
+.product-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.map iframe {
+    border-radius: 10px;
+}
+
+.social a {
+    color: white;
+    margin-right: 15px;
+    font-size: 25px;
+    transition: 0.3s;
+}
+
+.social a:hover {
+    color: yellow;
+    transform: scale(1.2);
+}
+
+h6 {
+    text-align: center;
+    color: rgb(57, 48, 48);
+    font-size: 30px;
+    text-shadow: #050605;
+    /* margin: 1%; */
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.btn {
+    color: rgb(255, 60, 0);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+}
+.col-md-3:hover:hover{
+    transform: translateY(-5px) ;
+    
+}
+.col-md-3{
+    transition: 0.3s;
+    box-shadow:0 15px 35px rgba(255,255,255,.2);
+    background:rgba(255,255,255,.12);
+}
+.fa-regular:hover {
+    color: rgb(236, 26, 26);
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+.fa-heart .heart{
+    transform: translateY();
+    transition:0.3s ;
+}
+h5{
+    text-align: center;
+    color: rgb(20, 20, 63);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+h3{
+    text-align: center;
+    color: black;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+

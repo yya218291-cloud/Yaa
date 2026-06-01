@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Motion Premium</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Anime.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#0f0f0f;
+      --text:#f5f5f5;
+      --accent:#d6a066;
+      --secondary:#1c1c1c;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+      cursor:none;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at top left, rgba(214,160,102,0.12), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(214,160,102,0.08), transparent 35%);
+      z-index:-2;
+    }
+
+    .noise{
+      position:fixed;
+      inset:0;
+      background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+      opacity:.03;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    /* Cursor */
+
+    .cursor{
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      position:fixed;
+      top:0;
+      left:0;
+      pointer-events:none;
+      z-index:9999;
+      background:rgba(214,160,102,.9);
+      mix-blend-mode:screen;
+      transform:translate(-50%,-50%);
+      transition:
+      transform .18s ease,
+      width .3s ease,
+      height .3s ease;
+      filter:blur(.5px);
+      box-shadow:0 0 25px rgba(214,160,102,.8);
+    }
+
+    .cursor.active{
+      width:60px;
+      height:60px;
+      opacity:.45;
+    }
+
+    /* Navbar */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      padding:28px 6vw;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:100;
+      backdrop-filter:blur(10px);
+    }
+
+    nav h2{
+      font-size:14px;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      font-weight:600;
+    }
+
+    nav ul{
+      display:flex;
+      gap:32px;
+      list-style:none;
+    }
+
+    nav a{
+      color:#bbb;
+      text-decoration:none;
+      font-size:14px;
+      transition:.4s;
+    }
+
+    nav a:hover{
+      color:var(--text);
+    }
+
+    section{
+      padding:120px 8vw;
+      position:relative;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      max-width:1000px;
+    }
+
+    .hero-title{
+      font-size:clamp(4rem,12vw,10rem);
+      line-height:.9;
+      font-weight:700;
+      letter-spacing:-5px;
+      overflow:hidden;
+    }
+
+    .hero-title span{
+      display:block;
+      opacity:0;
+      transform:translateY(120px);
+    }
+
+    .hero-sub{
+      margin-top:28px;
+      max-width:620px;
+      font-size:1.1rem;
+      line-height:1.8;
+      color:#a0a0a0;
+      opacity:0;
+      transform:translateY(40px);
+    }
+
+    .hero-actions{
+      margin-top:40px;
+      opacity:0;
+      transform:translateY(40px);
+    }
+
+    .btn{
+      padding:16px 34px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--text);
+      text-decoration:none;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      transition:.45s ease;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter:blur(14px);
+    }
+
+    .btn::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.12),
+        transparent
+      );
+      transform:translateX(-120%);
+      transition:1s;
+    }
+
+    .btn:hover::before{
+      transform:translateX(120%);
+    }
+
+    .btn:hover{
+      transform:translateY(-6px) scale(1.03);
+      border-color:rgba(214,160,102,.4);
+      box-shadow:0 10px 40px rgba(214,160,102,.12);
+    }
+
+    /* Blob */
+
+    .blob-wrap{
+      position:absolute;
+      width:700px;
+      height:700px;
+      z-index:1;
+      filter:blur(10px);
+      opacity:.8;
+    }
+
+    .blob{
+      width:100%;
+      height:100%;
+      animation:floatBlob 10s ease-in-out infinite;
+    }
+
+    @keyframes floatBlob{
+      0%,100%{
+        transform:translateY(0) scale(1);
+      }
+      50%{
+        transform:translateY(-30px) scale(1.05);
+      }
+    }
+
+    /* ABOUT */
+
+    .about{
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .section-label{
+      color:var(--accent);
+      margin-bottom:30px;
+      font-size:14px;
+      letter-spacing:4px;
+      text-transform:uppercase;
+    }
+
+    .about p{
+      font-size:clamp(1.2rem,2vw,1.6rem);
+      line-height:1.9;
+      color:#c8c8c8;
+      margin-bottom:24px;
+      opacity:0;
+      transform:translateY(40px);
+    }
+
+    /* Cards */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:28px;
+      margin-top:60px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:28px;
+      padding:40px;
+      min-height:320px;
+      position:relative;
+      overflow:hidden;
+      transition:
+      transform .4s ease,
+      border .4s ease;
+      transform-style:preserve-3d;
+      backdrop-filter:blur(10px);
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:radial-gradient(
+        circle,
+        rgba(214,160,102,.35),
+        transparent 70%
+      );
+      top:-40px;
+      right:-40px;
+      opacity:0;
+      transition:.5s;
+    }
+
+    .card:hover::before{
+      opacity:1;
+    }
+
+    .card:hover{
+      border-color:rgba(214,160,102,.3);
+      transform:translateY(-12px);
+      box-shadow:0 20px 50px rgba(0,0,0,.4);
+    }
+
+    .card h3{
+      font-size:1.5rem;
+      margin-bottom:20px;
+    }
+
+    .card p{
+      color:#9f9f9f;
+      line-height:1.8;
+    }
+
+    /* Footer */
+
+    footer{
+      padding:120px 8vw 60px;
+      text-align:center;
+      position:relative;
+    }
+
+    .footer-line{
+      width:0%;
+      height:1px;
+      background:linear-gradient(
+        to right,
+        transparent,
+        var(--accent),
+        transparent
+      );
+      margin:0 auto 50px;
+    }
+
+    footer h2{
+      font-size:clamp(2rem,5vw,4rem);
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    footer p{
+      color:#888;
+    }
+
+    /* Reveal */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(50px);
+      transition:1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px){
+
+      nav{
+        padding:24px 7vw;
+      }
+
+      nav ul{
+        gap:16px;
+      }
+
+      .hero-title{
+        letter-spacing:-2px;
+      }
+
+      .blob-wrap{
+        width:500px;
+        height:500px;
+      }
+
+      .card{
+        min-height:auto;
+      }
+
+      body{
+        cursor:auto;
+      }
+
+      .cursor{
+        display:none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="noise"></div>
+  <div class="cursor"></div>
+
+  <!-- NAV -->
+
+  <nav>
+    <h2>MOTION</h2>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Gallery</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="blob-wrap">
+
+      <svg class="blob" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d6a066"/>
+            <stop offset="100%" stop-color="#3d2b1f"/>
+          </linearGradient>
+        </defs>
+
+        <path fill="url(#gradient)">
+          <animate attributeName="d"
+          dur="12s"
+          repeatCount="indefinite"
+          values="
+          M421,311Q408,372,354.5,408Q301,444,247.5,408Q194,372,155.5,336Q117,300,135.5,239.5Q154,179,208.5,150Q263,121,330,105Q397,89,418,144Q439,199,436.5,249.5Q434,300,421,311Z;
+
+          M458,319Q429,388,364.5,405.5Q300,423,239,399Q178,375,157.5,317.5Q137,260,164.5,205Q192,150,246,117Q300,84,365.5,97Q431,110,458.5,180Q486,250,458,319Z;
+
+          M421,311Q408,372,354.5,408Q301,444,247.5,408Q194,372,155.5,336Q117,300,135.5,239.5Q154,179,208.5,150Q263,121,330,105Q397,89,418,144Q439,199,436.5,249.5Q434,300,421,311Z
+          ">
+          </animate>
+        </path>
+      </svg>
+
+    </div>
+
+    <div class="hero-content">
+
+      <h1 class="hero-title">
+        <span>Motion</span>
+        <span>Feels</span>
+        <span>Luxury</span>
+      </h1>
+
+      <p class="hero-sub">
+        Minimal premium interaction design powered by cinematic motion,
+        layered animation timing, and immersive visual flow.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#work" class="btn magnetic">
+          Explore Experience
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <div class="section-label reveal">About</div>
+
+    <p class="reveal">
+      This interface is intentionally minimal so motion becomes the primary emotional language.
+      Every transition, hover, reveal, and interaction is designed to feel fluid and alive.
+    </p>
+
+    <p class="reveal">
+      Soft easing, elegant spacing, floating gradients, and cinematic timing create an immersive
+      premium experience without visual clutter.
+    </p>
+
+  </section>
+
+  <!-- CARDS -->
+
+  <section id="work">
+
+    <div class="section-label reveal">Interactive Gallery</div>
+
+    <div class="cards">
+
+      <div class="card magnetic reveal">
+        <h3>Fluid Motion</h3>
+        <p>
+          Smooth layered timelines and premium easing curves create natural interaction flow.
+        </p>
+      </div>
+
+      <div class="card magnetic reveal">
+        <h3>Minimal Interface</h3>
+        <p>
+          Clean typography and intentional whitespace keep the experience elegant and focused.
+        </p>
+      </div>
+
+      <div class="card magnetic reveal">
+        <h3>Cinematic Detail</h3>
+        <p>
+          Soft glow effects, floating SVG motion, and immersive transitions elevate the design.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer id="footer">
+
+    <div class="footer-line"></div>
+
+    <h2 class="reveal">Crafted Through Motion</h2>
+
+    <p class="reveal">
+      Premium interaction experience with Anime.js
+    </p>
+
+  </footer>
+
+  <script>
+
+    // Cursor
+
+    const cursor = document.querySelector('.cursor');
+
+    window.addEventListener('mousemove',(e)=>{
+
+      anime({
+        targets:cursor,
+        left:e.clientX,
+        top:e.clientY,
+        duration:400,
+        easing:'easeOutExpo'
+      });
+
+    });
+
+    document.querySelectorAll('a, .card').forEach(el=>{
+
+      el.addEventListener('mouseenter',()=>{
+        cursor.classList.add('active');
+      });
+
+      el.addEventListener('mouseleave',()=>{
+        cursor.classList.remove('active');
+      });
+
+    });
+
+    // Hero Timeline
+
+    const heroTimeline = anime.timeline({
+      easing:'easeOutExpo'
+    });
+
+    heroTimeline
+    .add({
+      targets:'.hero-title span',
+      translateY:[120,0],
+      opacity:[0,1],
+      duration:1800,
+      delay:anime.stagger(180)
+    })
+
+    .add({
+      targets:'.hero-sub',
+      translateY:[40,0],
+      opacity:[0,1],
+      duration:1200
+    },'-=1200')
+
+    .add({
+      targets:'.hero-actions',
+      translateY:[40,0],
+      opacity:[0,1],
+      duration:1200
+    },'-=900');
+
+    // Floating Motion
+
+    anime({
+      targets:'.blob-wrap',
+      translateY:[
+        {value:-20,duration:4000},
+        {value:20,duration:4000}
+      ],
+      easing:'easeInOutSine',
+      direction:'alternate',
+      loop:true
+    });
+
+    // Footer line
+
+    anime({
+      targets:'.footer-line',
+      width:['0%','100%'],
+      duration:2000,
+      easing:'easeInOutQuart',
+      autoplay:true
+    });
+
+    // Scroll Reveal
+
+    const observer = new IntersectionObserver((entries)=>{
+
+      entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+          entry.target.classList.add('active');
+
+          anime({
+            targets:entry.target,
+            translateY:[60,0],
+            opacity:[0,1],
+            duration:1400,
+            easing:'easeOutExpo'
+          });
+
+        }
+
+      });
+
+    },{threshold:0.2});
+
+    document.querySelectorAll('.reveal').forEach(el=>{
+      observer.observe(el);
+    });
+
+    // Magnetic Hover
+
+    document.querySelectorAll('.magnetic').forEach(item=>{
+
+      item.addEventListener('mousemove',(e)=>{
+
+        const rect = item.getBoundingClientRect();
+
+        const x = e.clientX - rect.left - rect.width/2;
+        const y = e.clientY - rect.top - rect.height/2;
+
+        anime({
+          targets:item,
+          translateX:x * .12,
+          translateY:y * .12,
+          rotateY:x * .02,
+          rotateX:-y * .02,
+          duration:700,
+          easing:'easeOutElastic(1, .6)'
+        });
+
+      });
+
+      item.addEventListener('mouseleave',()=>{
+
+        anime({
+          targets:item,
+          translateX:0,
+          translateY:0,
+          rotateX:0,
+          rotateY:0,
+          duration:1200,
+          easing:'easeOutElastic(1, .5)'
+        });
+
+      });
+
+    });
+
+    // Card stagger reveal
+
+    anime({
+      targets:'.card',
+      opacity:[0,1],
+      translateY:[60,0],
+      delay:anime.stagger(200),
+      duration:1600,
+      easing:'easeOutExpo'
+    });
+
+  </script>
+
+</body>
+</html>
+</body>
+</html>
